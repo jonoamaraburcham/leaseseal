@@ -1,0 +1,180 @@
+class JurisdictionInfo {
+  final String code;
+  final String label;
+  final String shortLabel;
+  final String currencySymbol;
+  final String currencyCode;
+  final int returnDeadlineDays;
+  final String maxDepositSummary;
+  final String statute;
+  final String tribunalName;
+  final String photoMandate;
+  final String fairWearSummary;
+
+  const JurisdictionInfo({
+    required this.code,
+    required this.label,
+    required this.shortLabel,
+    required this.currencySymbol,
+    required this.currencyCode,
+    required this.returnDeadlineDays,
+    required this.maxDepositSummary,
+    required this.statute,
+    required this.tribunalName,
+    required this.photoMandate,
+    required this.fairWearSummary,
+  });
+}
+
+const List<JurisdictionInfo> kJurisdictions = [
+  JurisdictionInfo(
+    code: 'AU-NSW',
+    label: 'New South Wales, Australia',
+    shortLabel: 'NSW, AU',
+    currencySymbol: r'A$',
+    currencyCode: 'AUD',
+    returnDeadlineDays: 14,
+    maxDepositSummary: 'Max 4 weeks rent · NSW Fair Trading RBO',
+    statute: 'Residential Tenancies Act 2010 (NSW) s.163-166',
+    tribunalName: 'NCAT',
+    photoMandate: 'Tenant has 7 days from move-in to return annotated Condition Report.',
+    fairWearSummary: 'Fair wear & tear excluded. ATO useful life: paint 5-7 yrs, carpet 8-10 yrs.',
+  ),
+  JurisdictionInfo(
+    code: 'AU-VIC',
+    label: 'Victoria, Australia',
+    shortLabel: 'VIC, AU',
+    currencySymbol: r'A$',
+    currencyCode: 'AUD',
+    returnDeadlineDays: 10,
+    maxDepositSummary: r'Max 1 month rent (< $900/wk) · RTBA',
+    statute: 'Residential Tenancies Act 1997 (VIC) s.411-419',
+    tribunalName: 'VCAT',
+    photoMandate: '5 business days to return dated entry report; renters can claim bond directly with RTBA.',
+    fairWearSummary: 'Fair wear & tear non-deductible; depreciation applies to aging fixtures.',
+  ),
+  JurisdictionInfo(
+    code: 'AU-QLD',
+    label: 'Queensland, Australia',
+    shortLabel: 'QLD, AU',
+    currencySymbol: r'A$',
+    currencyCode: 'AUD',
+    returnDeadlineDays: 14,
+    maxDepositSummary: 'Max 4 weeks rent · RTA Queensland',
+    statute: 'RTRA Act 2008 (QLD)',
+    tribunalName: 'QCAT',
+    photoMandate: 'Form 1a Entry Condition Report due within 7 days of occupancy.',
+    fairWearSummary: 'Lessor must substantiate claims beyond fair wear with quotes or invoices.',
+  ),
+  JurisdictionInfo(
+    code: 'AU-WA',
+    label: 'Western Australia',
+    shortLabel: 'WA, AU',
+    currencySymbol: r'A$',
+    currencyCode: 'AUD',
+    returnDeadlineDays: 14,
+    maxDepositSummary: 'Max 4 weeks rent · WA Bond Administrator',
+    statute: 'Residential Tenancies Act 1987 (WA)',
+    tribunalName: 'WA Magistrates Court',
+    photoMandate: 'Form 1 Property Condition Report provided within 7 days; 7 days to note disputes.',
+    fairWearSummary: 'Reasonable wear and tear strictly excluded from bond deductions.',
+  ),
+  JurisdictionInfo(
+    code: 'US-CA',
+    label: 'California, USA (AB 2801)',
+    shortLabel: 'CA, USA',
+    currencySymbol: r'$',
+    currencyCode: 'USD',
+    returnDeadlineDays: 21,
+    maxDepositSummary: 'Max 1 month rent (AB 12) · 2x bad-faith penalty',
+    statute: 'CA Civil Code § 1950.5 & AB 2801',
+    tribunalName: 'CA Small Claims Court',
+    photoMandate: 'AB 2801 MANDATE: Move-in, pre-repair move-out, & post-repair photos legally required to deduct.',
+    fairWearSummary: 'Ordinary wear excluded. Keep original unedited timestamped photos for 4 years (CCP §337).',
+  ),
+  JurisdictionInfo(
+    code: 'US-NY',
+    label: 'New York, USA',
+    shortLabel: 'NY, USA',
+    currencySymbol: r'$',
+    currencyCode: 'USD',
+    returnDeadlineDays: 14,
+    maxDepositSummary: 'Max 1 month rent · Forfeits claim after 14 days',
+    statute: 'NY General Obligations Law § 7-108',
+    tribunalName: 'NY Small Claims Court',
+    photoMandate: 'Landlord forfeits ALL deduction rights if itemized notice is not sent within 14 days.',
+    fairWearSummary: 'Normal wear excluded; willful violations carry up to 2x statutory damages.',
+  ),
+  JurisdictionInfo(
+    code: 'US-TX',
+    label: 'Texas, USA',
+    shortLabel: 'TX, USA',
+    currencySymbol: r'$',
+    currencyCode: 'USD',
+    returnDeadlineDays: 30,
+    maxDepositSummary: '30-day clock starts upon written forwarding address',
+    statute: 'Texas Property Code §§ 92.103-92.109',
+    tribunalName: 'TX Justice Court',
+    photoMandate: 'Retain dated move-in/out photos and delivery proof of forwarding address.',
+    fairWearSummary: r'Bad-faith withholding triggers $100 + 3x wrongfully withheld deposit + legal fees.',
+  ),
+  JurisdictionInfo(
+    code: 'US-WA',
+    label: 'Washington, USA',
+    shortLabel: 'WA, USA',
+    currencySymbol: r'$',
+    currencyCode: 'USD',
+    returnDeadlineDays: 30,
+    maxDepositSummary: 'Signed move-in checklist mandatory to collect deposit',
+    statute: 'RCW 59.18.260 & RCW 59.18.280',
+    tribunalName: 'WA Small Claims Court',
+    photoMandate: 'No deposit may be legally collected without a written move-in condition checklist.',
+    fairWearSummary: 'Itemized invoices required within 30 days; ordinary wear excluded.',
+  ),
+  JurisdictionInfo(
+    code: 'UK-EW',
+    label: 'England & Wales, UK',
+    shortLabel: 'UK (E&W)',
+    currencySymbol: '£',
+    currencyCode: 'GBP',
+    returnDeadlineDays: 10,
+    maxDepositSummary: 'Max 5 weeks rent · Protected in TDS/DPS/MyDeposits',
+    statute: 'Housing Act 2004 & Tenant Fees Act 2019',
+    tribunalName: 'TDS / DPS ADR Adjudicator',
+    photoMandate: 'Check-in & check-out inventories with dated photos are primary ADR evidence.',
+    fairWearSummary: 'Betterment prohibited — landlords cannot charge new-for-old replacement.',
+  ),
+  JurisdictionInfo(
+    code: 'CA-ON',
+    label: 'Ontario, Canada',
+    shortLabel: 'ON, CA',
+    currencySymbol: r'C$',
+    currencyCode: 'CAD',
+    returnDeadlineDays: 14,
+    maxDepositSummary: 'Damage deposits illegal · LMR & key deposit only',
+    statute: 'Residential Tenancies Act, 2006 (ON)',
+    tribunalName: 'Ontario LTB',
+    photoMandate: 'Timestamped move-in/out photos defend against post-move-out L10 damage claims.',
+    fairWearSummary: 'Tenants are never liable for ordinary wear and tear.',
+  ),
+  JurisdictionInfo(
+    code: 'NZ-ALL',
+    label: 'New Zealand',
+    shortLabel: 'NZ',
+    currencySymbol: r'NZ$',
+    currencyCode: 'NZD',
+    returnDeadlineDays: 10,
+    maxDepositSummary: 'Max 4 weeks rent · Tenancy Services Bond',
+    statute: 'Residential Tenancies Act 1986 (NZ)',
+    tribunalName: 'NZ Tenancy Tribunal',
+    photoMandate: 'Dated inspection report photos carry major evidentiary weight at Tribunal.',
+    fairWearSummary: 'Fair wear and tear excluded from bond claims.',
+  ),
+];
+
+JurisdictionInfo jurisdictionByCode(String code) {
+  return kJurisdictions.firstWhere(
+    (j) => j.code == code,
+    orElse: () => kJurisdictions.first,
+  );
+}

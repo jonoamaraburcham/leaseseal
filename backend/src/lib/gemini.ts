@@ -362,7 +362,7 @@ ${input.landlordName}`,
     engine: 'leaseseal-rules-v1',
     subject: `Formal Request for Return of Security Deposit / Bond — ${input.propertyAddress}`,
     statuteCitation: rule.statute,
-    deadlineSummary: `${rule.returnDeadlineDays}-day statutory return window (${rule.tribunalName})`,
+    deadlineSummary: `${rule.returnDeadlineDays}-day statutory return window · ${rule.tribunalName}`,
     body: `Date: ${today}
 To: ${input.landlordName}
 From: ${input.tenantName}

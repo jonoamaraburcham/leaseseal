@@ -133,10 +133,16 @@ export default async function VerifyCertificatePage({
                 }}
               >
                 {[
-                  { label: 'Sealed UTC Timestamp', value: cert.sealedAtUtc },
+                  {
+                    label: 'Sealed UTC Timestamp',
+                    value: cert.sealedAtUtc.replace('T', ' ').replace(/\.\d+Z$/, ' UTC'),
+                  },
                   { label: 'Inspector', value: `${cert.inspectorName} (${cert.inspectorRole})` },
                   { label: 'Protected Deposit', value: `${cert.currency} ${cert.depositAmount.toLocaleString()}` },
-                  { label: 'Evidence Logged', value: `${cert.roomCount} rooms · ${cert.itemCount} items · ${cert.photoCount} photos` },
+                  {
+                    label: 'Evidence Logged',
+                    value: `${cert.roomCount} ${cert.roomCount === 1 ? 'room' : 'rooms'} · ${cert.itemCount} ${cert.itemCount === 1 ? 'item' : 'items'} · ${cert.photoCount} ${cert.photoCount === 1 ? 'photo' : 'photos'}`,
+                  },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -150,7 +156,7 @@ export default async function VerifyCertificatePage({
                     <div style={{ fontSize: 11, color: '#64748B', fontWeight: 700, textTransform: 'uppercase' }}>
                       {stat.label}
                     </div>
-                    <div style={{ fontSize: 14, fontWeight: 700, marginTop: 4, wordBreak: 'break-word' }}>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, marginTop: 4, overflowWrap: 'anywhere' }}>
                       {stat.value}
                     </div>
                   </div>
@@ -166,13 +172,14 @@ export default async function VerifyCertificatePage({
                   fontFamily: 'monospace',
                   fontSize: 12,
                   marginBottom: 28,
-                  wordBreak: 'break-all',
+                  overflowWrap: 'anywhere',
+                  wordBreak: 'break-word',
                 }}
               >
-                <div>
+                <div style={{ overflowWrap: 'anywhere', wordBreak: 'break-all' }}>
                   <strong style={{ color: '#5EEAD4' }}>SHA-256 MANIFEST:</strong> {cert.manifestHash}
                 </div>
-                <div style={{ marginTop: 6 }}>
+                <div style={{ marginTop: 6, overflowWrap: 'anywhere', wordBreak: 'break-all' }}>
                   <strong style={{ color: '#5EEAD4' }}>HMAC-SHA256 SEAL:</strong> {cert.serverSignature}
                 </div>
                 <div style={{ marginTop: 6 }}>
